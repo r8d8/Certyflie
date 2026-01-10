@@ -1,0 +1,13 @@
+obj/
+lib/
+.git/
+.vscode/
+*.o
+*.ali
+*.elf
+*.bin
+*.hex
+*.map
+*.bak
+*~
+.DS_Store

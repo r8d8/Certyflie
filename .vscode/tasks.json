@@ -1,0 +1,164 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build (Debug)",
+      "type": "shell",
+      "command": "gprbuild",
+      "args": [
+        "-P",
+        "cf_ada_spark.gpr",
+        "-p",
+        "-XBUILD=Debug",
+        "-XSENSOR_FUSION=Mahony"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build (Production)",
+      "type": "shell",
+      "command": "gprbuild",
+      "args": [
+        "-P",
+        "cf_ada_spark.gpr",
+        "-p",
+        "-XBUILD=Production",
+        "-XSENSOR_FUSION=Mahony"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Clean",
+      "type": "shell",
+      "command": "gprclean",
+      "args": [
+        "-P",
+        "cf_ada_spark.gpr"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Create BIN file",
+      "type": "shell",
+      "command": "arm-eabi-objcopy",
+      "args": [
+        "obj/cflie.elf",
+        "-O",
+        "binary",
+        "obj/cflie.bin"
+      ],
+      "group": "build",
+      "dependsOn": "Build (Debug)",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash with DFU",
+      "type": "shell",
+      "command": "sudo",
+      "args": [
+        "dfu-util",
+        "-d",
+        "0483:df11",
+        "-a",
+        "0",
+        "-s",
+        "0x08000000",
+        "-D",
+        "obj/cflie.bin"
+      ],
+      "group": "test",
+      "dependsOn": "Create BIN file",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash with ST-Link",
+      "type": "shell",
+      "command": "st-flash",
+      "args": [
+        "write",
+        "obj/cflie.bin",
+        "0x8000000"
+      ],
+      "group": "test",
+      "dependsOn": "Create BIN file",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash with OpenOCD",
+      "type": "shell",
+      "command": "openocd",
+      "args": [
+        "-f",
+        "interface/stlink.cfg",
+        "-f",
+        "target/stm32f4x.cfg",
+        "-c",
+        "program obj/cflie.elf verify reset exit"
+      ],
+      "group": "test",
+      "dependsOn": "Build (Debug)",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start OpenOCD Server",
+      "type": "shell",
+      "command": "openocd",
+      "args": [
+        "-f",
+        "interface/stlink.cfg",
+        "-f",
+        "target/stm32f4x.cfg"
+      ],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^Info : Listening on port (\\d+) for gdb connections$",
+          "line": 1
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Open On-Chip Debugger",
+          "endsPattern": "^Info : Listening on port \\d+ for gdb connections$"
+        }
+      }
+    }
+  ]
+}

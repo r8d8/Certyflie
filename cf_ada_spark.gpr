@@ -45,6 +45,10 @@ project Cf_Ada_SPARK is
       for Default_Switches ("Ada") use ("-s");
    end Builder;
 
+   package Post_Build is
+      for Command use "arm-eabi-objcopy -O ihex obj/cflie.elf obj/cflie.hex && arm-eabi-objcopy -O binary obj/cflie.elf obj/cflie.bin && echo '✅ Generated: obj/cflie.hex and obj/cflie.bin'";
+   end Post_Build;
+
    package Ide is
       for Program_Host use "localhost:4242";
       for Communication_Protocol use "remote";

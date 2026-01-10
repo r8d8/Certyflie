@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "adacore.ada",
+    "ms-vscode.cpptools",
+    "marus25.cortex-debug",
+    "webfreak.debug",
+    "ms-azuretools.vscode-docker",
+    "ms-vscode-remote.remote-containers"
+  ]
+}

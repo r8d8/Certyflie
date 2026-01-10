@@ -1,0 +1,36 @@
+{
+  "name": "CrazyFlie Ada/SPARK ARM Development",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "AdaCore.ada",
+        "ms-vscode.cpptools",
+        "marus25.cortex-debug",
+        "webfreak.debug",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "ada.projectFile": "cf_ada_spark.gpr",
+        "ada.scenarioVariables": {
+          "BUILD": "Debug",
+          "SENSOR_FUSION": "Mahony"
+        },
+        "files.associations": {
+          "*.ads": "ada",
+          "*.adb": "ada",
+          "*.gpr": "ada"
+        }
+      }
+    }
+  },
+  "forwardPorts": [4242],
+  "postCreateCommand": "git submodule update --init --recursive",
+  "remoteUser": "vscode",
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+}
